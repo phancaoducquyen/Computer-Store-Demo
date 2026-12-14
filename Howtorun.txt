@@ -1,0 +1,9 @@
+
+1. Cài Docker Desktop, bật WSL2, cấp đủ RAM (khuyến nghị 8 GB cho Docker).
+2. Mở CMD trong source, chạy docker compose up -d --build. Các lần sau: docker compose up -d.
+3. docker compose ps; docker compose logs -f để kiểm tra. Mở http://localhost:8080.
+Admin: admin@store.test / AdminDemo123! (chỉ dùng local). Mailpit: http://localhost:8025.
+Đăng ký khách bằng email mẫu, họ tên, địa chỉ; mở Mailpit, bấm link đặt mật khẩu, đăng nhập.
+Google: tạo OAuth Web client trong Google Cloud Console, thêm redirect URI http://localhost:8080/api/users/google/callback; tạo source/.env với GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, PUBLIC_URL=http://localhost:8080. Chạy docker compose up -d. Không commit .env.
+Email hiện chỉ vào Mailpit, không gửi ra Internet. Muốn gửi thật cần sửa cấu hình SMTP trong backend/app.js và dùng thông tin SMTP của bạn.
+Thanh toán mô phỏng, thuế 10% và phí giao 30.000đ là giả định demo. Không dùng tiền thật.
